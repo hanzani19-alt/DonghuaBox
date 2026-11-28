@@ -180,7 +180,11 @@ class HotspotProxyRelay(
             }
         }
 
-        return result
+        // Android hotspot gateways commonly use an IPv4 address ending in .1.
+        // Prefer that address when multiple private broadcast interfaces exist.
+        // Keep ambiguity handling in updateListener() if several candidates remain.
+        val preferred = result.filter { it.substringAfterLast(".") == "1" }
+        return preferred.ifEmpty { result }.toSet()
     }
 
     private suspend fun acceptClients(server: ServerSocket) {
