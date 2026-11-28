@@ -63,12 +63,12 @@ class ProxyAssistantFragment : NamedFragment(R.layout.layout_proxy_assistant) {
         currentBinding.proxyServerAddress.text =
             getString(R.string.proxy_assistant_not_ready)
         currentBinding.proxyInterfaceInfo.text =
-            "Menunggu status Proxy Assistant..."
+            getString(R.string.proxy_checking_hotspot)
 
         currentBinding.proxyCopyAddress.setOnClickListener {
             val address = proxyAddress
             if (address != null) {
-                copyText("DonghuaBox Proxy Address", address)
+                copyText(getString(R.string.proxy_server_address) + " DonghuaBox", address)
             } else {
                 Toast.makeText(
                     requireContext(),
@@ -79,34 +79,27 @@ class ProxyAssistantFragment : NamedFragment(R.layout.layout_proxy_assistant) {
         }
 
         currentBinding.proxyCopyPort.setOnClickListener {
-            copyText("DonghuaBox Proxy Port", proxyPort.toString())
+            copyText(getString(R.string.proxy_server_port) + " DonghuaBox", proxyPort.toString())
         }
 
         currentBinding.proxyGuideAndroid.setOnClickListener {
             showGuide(
                 R.string.proxy_guide_android,
-                "Open Wi-Fi settings and select the connected hotspot network. " +
-                    "Choose Modify network or the pencil icon, then open Advanced options. " +
-                    "Set Proxy to Manual, enter the server address and proxy port shown here, " +
-                    "then save the settings."
+                getString(R.string.proxy_guide_android_message)
             )
         }
 
         currentBinding.proxyGuideIos.setOnClickListener {
             showGuide(
                 R.string.proxy_guide_ios,
-                "Open Settings > Wi-Fi. Tap the information button (ⓘ) beside the connected " +
-                    "hotspot. Open Configure Proxy, select Manual, enter the server address " +
-                    "and proxy port shown here, then save."
+                getString(R.string.proxy_guide_ios_message)
             )
         }
 
         currentBinding.proxyGuideWindows.setOnClickListener {
             showGuide(
                 R.string.proxy_guide_windows,
-                "Open Settings > Network & Internet > Proxy. Under Manual proxy setup, " +
-                    "select Edit or Set up. Enable the proxy, enter the server address and " +
-                    "proxy port shown here, then save."
+                getString(R.string.proxy_guide_windows_message)
             )
         }
 
