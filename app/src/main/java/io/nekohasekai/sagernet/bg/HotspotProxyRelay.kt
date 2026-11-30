@@ -210,6 +210,7 @@ class HotspotProxyRelay(
         var upstream: Socket? = null
 
         try {
+            Logs.i("Proxy Assistant: client masuk dari ${client.inetAddress.hostAddress}:${client.port}")
             val remote = Socket()
             upstream = remote
             clients.add(remote)
@@ -217,11 +218,13 @@ class HotspotProxyRelay(
             if (!vpnService.protect(remote)) {
                 throw IOException("Gagal melindungi socket relay dari VPN")
             }
+            Logs.i("Proxy Assistant: socket relay siap, mencoba koneksi ke 127.0.0.1:${DataStore.mixedPort}")
 
             remote.connect(
                 InetSocketAddress("127.0.0.1", DataStore.mixedPort),
                 5000
             )
+            Logs.i("Proxy Assistant: berhasil tersambung ke mixed inbound ${DataStore.mixedPort}")
 
             coroutineScope {
                 val upload = launch {
