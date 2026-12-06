@@ -158,7 +158,7 @@ fun buildConfig(
     return MyOptions().apply {
         if (!forTest && DataStore.enableClashAPI) experimental = ExperimentalOptions().apply {
             clash_api = ClashAPIOptions().apply {
-                external_controller = "127.0.0.1:9090"
+                external_controller = "127.0.0.1:9091"
                 external_ui = "../files/yacd"
             }
         }
@@ -224,6 +224,24 @@ fun buildConfig(
                     }
                 }
             })
+            if (isVPN) {
+                inbounds.add(Inbound_HTTPOptions().apply {
+                    type = "http"
+                    tag = "hotspot-http-in"
+                    listen = bind
+                    listen_port = 9090
+                    sniff = needSniff
+                    sniff_override_destination = needSniffOverride
+                })
+                inbounds.add(Inbound_SocksOptions().apply {
+                    type = "socks"
+                    tag = "hotspot-socks-in"
+                    listen = bind
+                    listen_port = 9050
+                    sniff = needSniff
+                    sniff_override_destination = needSniffOverride
+                })
+            }
             inbounds.add(Inbound_MixedOptions().apply {
                 type = "mixed"
                 tag = TAG_MIXED
@@ -694,6 +712,12 @@ fun buildConfig(
                 port = listOf(53)
                 action = "hijack-dns"
             })
+            if (isVPN) {
+                route.rules.add(2, Rule_DefaultOptions().apply {
+                    inbound = listOf("hotspot-http-in", "hotspot-socks-in")
+                    outbound = TAG_PROXY
+                })
+            }
             if (DataStore.bypassLanInCore) {
                 route.rules.add(Rule_DefaultOptions().apply {
                     outbound = TAG_BYPASS
