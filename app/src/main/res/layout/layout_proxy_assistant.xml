@@ -50,21 +50,43 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:text="@string/proxy_server_port"
+            android:text="HTTP Proxy"
             android:textAppearance="?attr/textAppearanceSubtitle2" />
 
         <TextView
-            android:id="@+id/proxy_server_port"
+            android:id="@+id/proxy_http_port"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:padding="8dp"
+            android:text="9090"
             android:textIsSelectable="true" />
 
         <Button
-            android:id="@+id/proxy_copy_port"
+            android:id="@+id/proxy_copy_http_port"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/proxy_copy_port" />
+            android:text="SALIN PORT HTTP" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="SOCKS Proxy"
+            android:textAppearance="?attr/textAppearanceSubtitle2" />
+
+        <TextView
+            android:id="@+id/proxy_socks_port"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="8dp"
+            android:text="9050"
+            android:textIsSelectable="true" />
+
+        <Button
+            android:id="@+id/proxy_copy_socks_port"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="SALIN PORT SOCKS" />
 
         <TextView
             android:layout_width="match_parent"

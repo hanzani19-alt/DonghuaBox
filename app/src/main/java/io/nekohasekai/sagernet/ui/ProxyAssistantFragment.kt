@@ -7,7 +7,6 @@ import android.os.Bundle
 import android.view.View
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
-import io.nekohasekai.sagernet.PROXY_ASSISTANT_PORT
 import io.nekohasekai.sagernet.R
 import io.nekohasekai.sagernet.aidl.ISagerNetService
 import io.nekohasekai.sagernet.bg.BaseService
@@ -19,7 +18,6 @@ class ProxyAssistantFragment : NamedFragment(R.layout.layout_proxy_assistant) {
 
     private var binding: LayoutProxyAssistantBinding? = null
     private var proxyAddress: String? = null
-    private var proxyPort = PROXY_ASSISTANT_PORT
     private var proxyMessage: String? = null
 
     private val connection = SagerConnection(
@@ -45,8 +43,11 @@ class ProxyAssistantFragment : NamedFragment(R.layout.layout_proxy_assistant) {
             message: String?
         ) {
             proxyAddress = if (active) address else null
-            proxyPort = if (port > 0) port else PROXY_ASSISTANT_PORT
-            proxyMessage = message
+            proxyMessage = if (active) {
+                "Alamat hotspot terdeteksi; listener HTTP 9090 dan SOCKS 9050 belum diverifikasi."
+            } else {
+                message
+            }
             updateProxyAssistantUi()
         }
     }
@@ -59,7 +60,8 @@ class ProxyAssistantFragment : NamedFragment(R.layout.layout_proxy_assistant) {
         val currentBinding = LayoutProxyAssistantBinding.bind(view)
         binding = currentBinding
 
-        currentBinding.proxyServerPort.text = proxyPort.toString()
+        currentBinding.proxyHttpPort.text = "9090"
+        currentBinding.proxySocksPort.text = "9050"
         currentBinding.proxyServerAddress.text =
             getString(R.string.proxy_assistant_not_ready)
         currentBinding.proxyInterfaceInfo.text =
@@ -78,8 +80,12 @@ class ProxyAssistantFragment : NamedFragment(R.layout.layout_proxy_assistant) {
             }
         }
 
-        currentBinding.proxyCopyPort.setOnClickListener {
-            copyText(getString(R.string.proxy_server_port) + " DonghuaBox", proxyPort.toString())
+        currentBinding.proxyCopyHttpPort.setOnClickListener {
+            copyText("HTTP Proxy DonghuaBox", "9090")
+        }
+
+        currentBinding.proxyCopySocksPort.setOnClickListener {
+            copyText("SOCKS Proxy DonghuaBox", "9050")
         }
 
         currentBinding.proxyGuideAndroid.setOnClickListener {
@@ -127,14 +133,15 @@ class ProxyAssistantFragment : NamedFragment(R.layout.layout_proxy_assistant) {
 
         currentBinding.proxyServerAddress.text =
             address ?: getString(R.string.proxy_assistant_not_ready)
-        currentBinding.proxyServerPort.text = proxyPort.toString()
+        currentBinding.proxyHttpPort.text = "9090"
+        currentBinding.proxySocksPort.text = "9050"
         currentBinding.proxyCopyAddress.isEnabled = address != null
         currentBinding.proxyInterfaceInfo.text =
             proxyMessage?.takeIf { it.isNotBlank() }
                 ?: if (address != null) {
-                    "Proxy relay aktif"
+                    "Alamat hotspot terdeteksi; listener HTTP 9090 dan SOCKS 9050 belum diverifikasi."
                 } else {
-                    "Relay belum aktif. Pastikan VPN dan hotspot menyala."
+                    "Alamat hotspot belum terdeteksi. Pastikan hotspot menyala."
                 }
     }
 
