@@ -1,5 +1,6 @@
 package io.nekohasekai.sagernet.ktx
 
+import io.nekohasekai.sagernet.BuildConfig
 import libcore.Libcore
 import java.io.InputStream
 import java.io.OutputStream
@@ -14,11 +15,15 @@ object Logs {
     // level int use logrus.go
 
     fun d(message: String) {
-        Libcore.nekoLogPrintln("[Debug] [${mkTag()}] $message")
+        if (BuildConfig.DEBUG) {
+            Libcore.nekoLogPrintln("[Debug] [${mkTag()}] $message")
+        }
     }
 
     fun d(message: String, exception: Throwable) {
-        Libcore.nekoLogPrintln("[Debug] [${mkTag()}] $message" + "\n" + exception.stackTraceToString())
+        if (BuildConfig.DEBUG) {
+            Libcore.nekoLogPrintln("[Debug] [${mkTag()}] $message" + "\n" + exception.stackTraceToString())
+        }
     }
 
     fun i(message: String) {

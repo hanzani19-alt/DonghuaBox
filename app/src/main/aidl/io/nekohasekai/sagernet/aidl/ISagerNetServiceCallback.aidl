@@ -9,5 +9,4 @@ oneway interface ISagerNetServiceCallback {
   void cbSpeedUpdate(in SpeedDisplayData stats);
   void cbTrafficUpdate(in TrafficData stats);
   void cbSelectorUpdate(long id);
-  void proxyAssistantChanged(boolean active, String address, int port, String message);
 }

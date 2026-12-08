@@ -481,22 +481,6 @@
     <string name="stun_attest_loading">This may take a few minutes…</string>
     <string name="nat_stun_server_hint">Stun server</string>
     <string name="nat_result_hint">NAT check result</string>
-    <string name="proxy_assistant">Asisten Proxy</string>
-    <string name="proxy_assistant_status">Informasi server proxy</string>
-    <string name="proxy_assistant_not_ready">Alamat hotspot belum berhasil dideteksi</string>
-    <string name="proxy_checking_hotspot">Memeriksa antarmuka hotspot…</string>
-    <string name="proxy_server_address">Alamat Server</string>
-    <string name="proxy_server_port">Port Proxy</string>
-    <string name="proxy_copy_address">Salin Alamat</string>
-    <string name="proxy_copy_port">Salin Port</string>
-    <string name="proxy_guide_title">Panduan Pengaturan Perangkat</string>
-    <string name="proxy_guide_android">Panduan Android</string>
-    <string name="proxy_guide_ios">Panduan iPhone</string>
-    <string name="proxy_guide_windows">Panduan Windows</string>
-    <string name="proxy_guide_android_message">Buka Pengaturan Wi-Fi, lalu pilih jaringan hotspot yang sedang tersambung. Pilih Ubah jaringan atau ikon pensil, kemudian buka Opsi lanjutan. Atur Proxy ke Manual, masukkan alamat server dan port proxy yang ditampilkan di sini, lalu simpan pengaturan.</string>
-    <string name="proxy_guide_ios_message">Buka Pengaturan &gt; Wi-Fi. Ketuk tombol informasi (ⓘ) di samping jaringan hotspot yang sedang tersambung. Buka Atur Proxy, pilih Manual, masukkan alamat server dan port proxy yang ditampilkan di sini, lalu simpan.</string>
-    <string name="proxy_guide_windows_message">Buka Pengaturan &gt; Jaringan &amp; Internet &gt; Proxy. Pada bagian Penyiapan proxy manual, pilih Edit atau Siapkan. Aktifkan proxy, masukkan alamat server dan port proxy yang ditampilkan di sini, lalu simpan.</string>
-    <string name="proxy_limitations">Pengaturan proxy manual tidak didukung oleh semua aplikasi atau protokol jaringan. Sebagian trafik, termasuk UDP dan trafik DNS tertentu, mungkin tidak melewati proxy ini. Koneksi ini tidak menjamin seluruh trafik perangkat terlindungi oleh VPN.</string>
     <string name="tools_network">Network</string>
     <string name="mtu" translatable="false">MTU</string>
 

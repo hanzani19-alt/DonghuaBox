@@ -2,7 +2,6 @@ amanita_design.samorost3.gp
 android
 au.com.shiftyjelly.pocketcasts
 bbc.mobile.news.ww
-be.mygod.vpnhotspot
 ch.protonmail.android
 cm.aptoide.pt
 co.wanqu.android
